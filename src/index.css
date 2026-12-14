@@ -240,3 +240,42 @@ body {
 /* KaTeX overrides */
 .katex { color: var(--cyan-light) !important; font-size: 1em; }
 .katex-display { color: var(--blue-light) !important; }
+
+/* === Tutor panel: overlay on narrow screens, hideable everywhere === */
+.tutor-closed { display: none !important; }
+
+@media (max-width: 1100px) {
+  .tutor-panel {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(330px, 90vw) !important;
+    background: rgba(8, 12, 24, 0.98) !important;
+    box-shadow: -24px 0 60px rgba(0, 0, 0, 0.6);
+    animation: slideInRight 0.28s ease;
+  }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* === Topic flash highlight when jumping from the dashboard === */
+.flash-highlight {
+  animation: flashTopic 2.3s ease;
+  border-radius: 14px;
+}
+
+@keyframes flashTopic {
+  0%, 55% {
+    background: rgba(79, 142, 247, 0.14);
+    box-shadow: 0 0 0 1px rgba(79, 142, 247, 0.55) inset, 0 0 34px rgba(79, 142, 247, 0.3);
+  }
+  100% {
+    background: transparent;
+    box-shadow: none;
+  }
+}

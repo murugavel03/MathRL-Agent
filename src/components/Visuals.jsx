@@ -1,6 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import {
+  EigenVisual, DotProductVisual, DerivativeVisual, BackpropVisual,
+  DistributionVisual, MLEVisual, ExpectationVisual, LossLandscapeVisual,
+} from './LessonVisuals';
+
+// Re-export new lesson visuals so consumers can import from one place
+export {
+  EigenVisual, DotProductVisual, DerivativeVisual, BackpropVisual,
+  DistributionVisual, MLEVisual, ExpectationVisual, LossLandscapeVisual,
+};
 
 // === KaTeX Formula Renderer ===
 export function Formula({ formula, displayMode = false, className = '' }) {
@@ -531,14 +541,13 @@ export function getVisualComponent(type, topicColor) {
     case 'normal': return <NormalDistVisual />;
     case 'bayes': return <BayesVisual />;
     case 'mdp': return <MDPVisual />;
-    case 'eigen':
-    case 'dot':
-    case 'derivative':
-    case 'backprop':
-    case 'distribution':
-    case 'mle':
-    case 'expectation':
-      return <NeuralNetVisual topicColor={topicColor} />;
+    case 'eigen': return <EigenVisual />;
+    case 'dot': return <DotProductVisual />;
+    case 'derivative': return <DerivativeVisual />;
+    case 'backprop': return <BackpropVisual />;
+    case 'distribution': return <DistributionVisual />;
+    case 'mle': return <MLEVisual />;
+    case 'expectation': return <ExpectationVisual />;
     default: return <NeuralNetVisual topicColor={topicColor} />;
   }
 }

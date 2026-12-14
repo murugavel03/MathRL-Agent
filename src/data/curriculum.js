@@ -264,4 +264,5 @@ export const INITIAL_STATE = {
   lastActivity: null,
   agentEpisodes: 0,
   agentReward: 0,
+  xpHistory: [],
 };

@@ -1,7 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Formula, getVisualComponent, NeuralNetVisual } from './Visuals';
+import { Formula, getVisualComponent } from './Visuals';
 import { rlAgent } from '../data/rlAgent';
-import { getRank, getNextRank, TOPICS } from '../data/curriculum';
+import { getRank, getNextRank } from '../data/curriculum';
+
+// === Circular Progress Ring ===
+export function ProgressRing({ pct = 0, size = 64, stroke = 6, color = '#4f8ef7', children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(1, pct));
+  return (
+    <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
+      <svg width={size} height={size} style={{ transform: 'rotate(-90deg)', display: 'block' }}>
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.08)" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none"
+          strokeDasharray={c} strokeDashoffset={c * (1 - clamped)} strokeLinecap="round"
+          style={{ transition: 'stroke-dashoffset 0.8s ease', filter: `drop-shadow(0 0 6px ${color}88)` }} />
+      </svg>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.24, fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
+        {children ?? `${Math.round(clamped * 100)}%`}
+      </div>
+    </div>
+  );
+}
 
 // === Lesson Panel ===
 export function LessonPanel({ lesson, topic, onComplete, onClose }) {
